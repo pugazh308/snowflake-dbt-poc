@@ -1,0 +1,8 @@
+name: proj_hub
+version: "1.0.0"
+config-version: 2
+profile: proj_hub
+model-paths: ["models"]
+models:
+  proj_hub:
+    +materialized: table

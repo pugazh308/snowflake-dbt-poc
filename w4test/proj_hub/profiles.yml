@@ -1,0 +1,11 @@
+proj_hub:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: ""
+      user: ""
+      role: POC_W4TEST_ROLE
+      warehouse: POC_W4TEST_WH
+      database: POC_W4TEST_DB
+      schema: PROJ_A
