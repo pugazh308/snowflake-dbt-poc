@@ -1,8 +1,0 @@
-name: proj_a
-version: "1.0.0"
-config-version: 2
-profile: proj_a
-model-paths: ["models"]
-models:
-  proj_a:
-    +materialized: table

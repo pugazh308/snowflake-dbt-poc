@@ -1,7 +1,0 @@
-version: 2
-sources:
-  - name: proj_a
-    database: POC_W4TEST_DB
-    schema: PROJ_A
-    tables:
-      - name: a_orders

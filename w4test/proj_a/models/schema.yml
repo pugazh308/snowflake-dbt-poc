@@ -1,7 +1,0 @@
-version: 2
-models:
-  - name: a_orders
-    description: Upstream project output (test)
-    columns:
-      - name: order_key
-        tests: [unique, not_null]
