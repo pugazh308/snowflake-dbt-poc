@@ -1,0 +1,21 @@
+cicd_lab:
+  target: ci
+  outputs:
+    ci:
+      type: snowflake
+      account: not_needed
+      user: not_needed
+      role: CICD_LAB_ROLE
+      warehouse: SNOWFLAKE_LEARNING_WH
+      database: SNOWFLAKE_LEARNING_DB
+      schema: CI
+      threads: 4
+    prod:
+      type: snowflake
+      account: not_needed
+      user: not_needed
+      role: CICD_LAB_ROLE
+      warehouse: SNOWFLAKE_LEARNING_WH
+      database: SNOWFLAKE_LEARNING_DB
+      schema: PROD
+      threads: 4

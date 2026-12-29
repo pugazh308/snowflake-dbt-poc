@@ -1,0 +1,11 @@
+name: cicd_lab
+version: "1.0.0"
+config-version: 2
+profile: cicd_lab
+
+seed-paths: ["seeds"]
+model-paths: ["models"]
+
+models:
+  cicd_lab:
+    +materialized: table
