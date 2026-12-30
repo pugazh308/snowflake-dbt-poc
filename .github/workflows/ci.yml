@@ -36,5 +36,9 @@ jobs:
       - name: Deploy the practice copy
         run: snow dbt deploy cicd_lab_ci --source ./cicd_lab --dbt-version 1.12.3 --default-target ci -x
 
-      - name: Build and test in the CI schema
-        run: snow dbt execute -x cicd_lab_ci build --target ci
+      - name: Build and test only what changed
+        run: |
+          snow dbt execute -x \
+            --import "SYSTEM\$DBT_GET_LAST_SUCCESSFUL_RUN_TARGET('SNOWFLAKE_LEARNING_DB.DEPLOY.CICD_LAB_PROD') AS 'state'" \
+            cicd_lab_ci \
+            build --target ci --state ./imports/state --defer --favor-state --select state:modified+
