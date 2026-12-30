@@ -1,0 +1,40 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: cicd-lab-prod
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: cicd-lab
+    env:
+      SNOWFLAKE_ACCOUNT: ${{ secrets.SNOWFLAKE_ACCOUNT }}
+      SNOWFLAKE_ROLE: CICD_LAB_ROLE
+      SNOWFLAKE_WAREHOUSE: SNOWFLAKE_LEARNING_WH
+      SNOWFLAKE_DATABASE: SNOWFLAKE_LEARNING_DB
+      SNOWFLAKE_SCHEMA: DEPLOY
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Log in to Snowflake
+        uses: snowflakedb/snowflake-actions@v3
+        with:
+          use-oidc: true
+
+      - name: Test the login
+        run: snow connection test -x
+
+      - name: Deploy the production project
+        run: snow dbt deploy cicd_lab_prod --source ./cicd_lab --dbt-version 1.12.3 --default-target prod -x
+
+      - name: Build and test in the PROD schema
+        run: snow dbt execute -x cicd_lab_prod build --target prod
